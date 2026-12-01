@@ -6,10 +6,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
-import soundfile as sf
 
 from soloslot.audio import Audio, apply_gaps, matches, mix_stems, stem_label
 from soloslot.config import ConfigError, Solo, parse_time
+from soloslot.media import read_audio
 from soloslot.process import find_audio_files
 
 MIN_SLOT = 0.1  # seconds; shorter slots are dropped or stretched to this
@@ -122,7 +122,7 @@ def load_stems(source: Path) -> Stems:
         raise ConfigError("no audio files found")
     labels, audio, rate = [], [], None
     for f in files:
-        data, sr = sf.read(f, dtype="float32", always_2d=True)
+        data, sr = read_audio(f)
         if rate is None:
             rate = sr
         elif sr != rate:

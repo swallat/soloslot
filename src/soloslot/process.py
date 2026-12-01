@@ -9,6 +9,7 @@ import soundfile as sf
 
 from soloslot.audio import apply_gaps, matches, mix_stems, stem_label
 from soloslot.config import Song
+from soloslot.media import FFMPEG_HINT, has_ffmpeg, is_video
 from soloslot.separate import MODEL_STEMS, SeparationError, is_cached, separate
 
 MP3_SAMPLE_RATES = (8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000)
@@ -78,6 +79,9 @@ def _separate(song: Song, *, dry_run: bool, log: Callable[[str], None]) -> bool 
             for label in labels:
                 log(f"  {'silent in solo' if _silenced(song, label) else 'stays audible'}: {label}")
         return True
+    if is_video(song.input) and not has_ffmpeg():
+        log(f"  ERROR: {FFMPEG_HINT}")
+        return False
     try:
         separate(song.input, song.folder, song.model, log=log)
     except SeparationError as e:

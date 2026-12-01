@@ -94,7 +94,7 @@ def main(
 ) -> None:
     """Mute instruments in a solo section and build a play-along backing track.
 
-    INPUTS are songs (MP3, WAV, FLAC, ...) or TOML configs.
+    INPUTS are songs (MP3, WAV, FLAC, MP4/M4V with ffmpeg, ...) or TOML configs.
 
     \b
     A song is split into stems with Demucs (needs the 'separate' extra):

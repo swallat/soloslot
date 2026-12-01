@@ -164,3 +164,31 @@ def test_separate_button_only_splits_and_loads_the_stems(tmp_path, monkeypatch):
 
     w.source.setText(str(tmp_path))  # a folder is already split
     assert not w.separate_btn.isEnabled()
+
+
+def test_dropping_a_file_or_folder_sets_the_source(tmp_path):
+    from PySide6.QtCore import QMimeData, QPointF, Qt, QUrl
+    from PySide6.QtGui import QDropEvent
+
+    QApplication.instance() or QApplication([])
+    folder = tmp_path / "tune"
+    folder.mkdir()
+    sf.write(folder / "piano.wav", np.zeros((4410, 2), dtype="float32"), 44100)
+    w = MainWindow()
+    mime = QMimeData()
+    mime.setUrls([QUrl.fromLocalFile(str(folder))])
+    event = QDropEvent(
+        QPointF(5, 5),
+        Qt.DropAction.CopyAction,
+        mime,
+        Qt.MouseButton.LeftButton,
+        Qt.KeyboardModifier.NoModifier,
+    )
+    w.dropEvent(event)
+    assert w.source.text() == str(folder)
+    assert set(w._checks) == {"piano"}
+    # two files at once are ignored
+    mime.setUrls([QUrl.fromLocalFile(str(folder)), QUrl.fromLocalFile(str(tmp_path))])
+    w.source.setText("")
+    w.dropEvent(event)
+    assert w.source.text() == ""

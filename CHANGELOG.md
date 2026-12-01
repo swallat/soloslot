@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- mp4 and m4v files work as input: Demucs and the waveform preview read their audio track
+  through ffmpeg. soloslot stops with an install hint when ffmpeg is missing.
+- The GUI accepts a song or a stems folder dropped onto the window, and the file dialog lists
+  mp4 and m4v.
+
 ## [0.4.7] - 2026-11-26
 
 ### Security

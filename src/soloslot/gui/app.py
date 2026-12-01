@@ -109,6 +109,9 @@ class Task(QObject):
             self.done.emit(None, f"{type(e).__name__}: {e}")
 
 
+SONG_FILTER = "*.mp3 *.wav *.flac *.mp4 *.m4v"
+
+
 def _frozen() -> bool:
     return bool(getattr(sys, "frozen", False))
 
@@ -267,6 +270,12 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.log, 1)
         layout.addStretch(0)
 
+        # Drop a song or a stems folder anywhere on the window. Text fields would swallow
+        # the drop as text, so they let it through to the window.
+        self.setAcceptDrops(True)
+        for edit in self.findChildren((QLineEdit, QPlainTextEdit)):
+            edit.setAcceptDrops(False)
+
     @staticmethod
     def _caption(text: str) -> QLabel:
         label = QLabel(text)
@@ -330,10 +339,32 @@ class MainWindow(QMainWindow):
         target = path.parent if sys.platform.startswith("linux") else path
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(target)))
 
+    # -- drag and drop
+    @staticmethod
+    def _dropped(event) -> Path | None:
+        mime = event.mimeData()
+        if not mime.hasUrls() or len(mime.urls()) != 1:
+            return None
+        url = mime.urls()[0]
+        return Path(url.toLocalFile()) if url.isLocalFile() else None
+
+    def dragEnterEvent(self, event) -> None:
+        path = self._dropped(event)
+        if path is not None and not self._busy and (path.is_dir() or path.is_file()):
+            event.acceptProposedAction()
+
+    def dropEvent(self, event) -> None:
+        path = self._dropped(event)
+        if path is None or self._busy:
+            return
+        event.acceptProposedAction()
+        self.source.setText(str(path))
+        self._refresh_stems()
+
     # -- input helpers
     def _pick_file(self) -> None:
         path, _ = QFileDialog.getOpenFileName(
-            self, "Choose a song", "", "Audio (*.mp3 *.wav *.flac);;All files (*)"
+            self, "Choose a song", "", f"Audio and video ({SONG_FILTER});;All files (*)"
         )
         if path:
             self.source.setText(path)

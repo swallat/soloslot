@@ -82,6 +82,11 @@ The first separation downloads the Demucs model (about 50 to 100 MB) and caches 
 runs on an NVIDIA GPU if PyTorch finds one, otherwise on the CPU, where a song takes a few
 minutes.
 
+Video files (`.mp4`, `.m4v`) work as input for separation too: their audio track is read with
+[ffmpeg](https://ffmpeg.org), which must be installed and on your PATH (for example
+`scoop install ffmpeg`, `brew install ffmpeg`). Stems folders still need wav, flac or mp3. In the GUI you
+can also drop a song or a stems folder onto the window.
+
 ## Quick start
 
 ```bash

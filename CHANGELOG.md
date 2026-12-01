@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.8] - 2026-12-01
+
 ### Added
 - mp4 and m4v files work as input: Demucs and the waveform preview read their audio track
   through ffmpeg. soloslot stops with an install hint when ffmpeg is missing.
@@ -184,7 +186,8 @@ command and module).
 - `--song` to pick a song and `--dry-run` to preview.
 - Refuses an output folder that equals the stems folder, so originals are never overwritten.
 
-[Unreleased]: https://github.com/swallat/soloslot/compare/v0.4.7...HEAD
+[Unreleased]: https://github.com/swallat/soloslot/compare/v0.4.8...HEAD
+[0.4.8]: https://github.com/swallat/soloslot/compare/v0.4.7...v0.4.8
 [0.4.7]: https://github.com/swallat/soloslot/compare/v0.4.6...v0.4.7
 [0.4.6]: https://github.com/swallat/soloslot/compare/v0.4.5...v0.4.6
 [0.4.5]: https://github.com/swallat/soloslot/compare/v0.4.4...v0.4.5

@@ -273,8 +273,9 @@ class MainWindow(QMainWindow):
         # Drop a song or a stems folder anywhere on the window. Text fields would swallow
         # the drop as text, so they let it through to the window.
         self.setAcceptDrops(True)
-        for edit in self.findChildren((QLineEdit, QPlainTextEdit)):
-            edit.setAcceptDrops(False)
+        for kind in (QLineEdit, QPlainTextEdit):
+            for edit in self.findChildren(kind):
+                edit.setAcceptDrops(False)
 
     @staticmethod
     def _caption(text: str) -> QLabel:

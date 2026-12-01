@@ -79,7 +79,11 @@ def _separate(song: Song, *, dry_run: bool, log: Callable[[str], None]) -> bool 
             for label in labels:
                 log(f"  {'silent in solo' if _silenced(song, label) else 'stays audible'}: {label}")
         return True
-    if is_video(song.input) and not has_ffmpeg():
+    if (
+        is_video(song.input)
+        and not has_ffmpeg()
+        and not is_cached(song.input, song.folder, song.model)
+    ):
         log(f"  ERROR: {FFMPEG_HINT}")
         return False
     try:

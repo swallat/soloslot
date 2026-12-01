@@ -170,7 +170,7 @@ def test_dropping_a_file_or_folder_sets_the_source(tmp_path):
     from PySide6.QtCore import QMimeData, QPointF, Qt, QUrl
     from PySide6.QtGui import QDropEvent
 
-    QApplication.instance() or QApplication([])
+    app = QApplication.instance() or QApplication([])
     folder = tmp_path / "tune"
     folder.mkdir()
     sf.write(folder / "piano.wav", np.zeros((4410, 2), dtype="float32"), 44100)
@@ -187,6 +187,7 @@ def test_dropping_a_file_or_folder_sets_the_source(tmp_path):
     w.dropEvent(event)
     assert w.source.text() == str(folder)
     assert set(w._checks) == {"piano"}
+    _wait_for_preview(app, w)  # let the loading thread finish before the window goes away
     # two files at once are ignored
     mime.setUrls([QUrl.fromLocalFile(str(folder)), QUrl.fromLocalFile(str(tmp_path))])
     w.source.setText("")

@@ -6,6 +6,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.9] - 2026-12-16
+
+### Security
+- filelock is updated to 4.3.0 in the lock file (GHSA-386w-3w6q-9c53, GHSA-22wc-j8c9-7gxg,
+  GHSA-69rv-9gxw-r2jh). It is only pulled in through the optional `separate` extra.
+
+### Changed
+- Build and CI tooling updates: Python 3.15, uv 0.13.15, setup-uv v10, and
+  download-artifact and upload-artifact in the release chain.
+
 ## [0.4.8] - 2026-12-01
 
 ### Added
